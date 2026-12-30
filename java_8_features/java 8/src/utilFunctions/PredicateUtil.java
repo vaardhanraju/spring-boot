@@ -1,9 +1,8 @@
 package utilFunctions;
 
-import java.util.Locale;
 import java.util.function.Predicate;
 
-public class Main {
+public class PredicateUtil {
 
     public static void main(String[] args) {
 
