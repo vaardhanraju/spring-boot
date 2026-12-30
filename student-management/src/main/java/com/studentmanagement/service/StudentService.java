@@ -1,0 +1,61 @@
+package com.studentmanagement.service;
+
+import com.studentmanagement.dto.CreateStudent;
+import com.studentmanagement.dto.StudentResponse;
+import com.studentmanagement.exception.DuplicateEmailException;
+import com.studentmanagement.exception.DuplicatePhoneException;
+import com.studentmanagement.model.Student;
+import com.studentmanagement.repository.StudentRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class StudentService {
+
+    private final StudentRepository studentRepository;
+
+    public StudentService(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
+    }
+
+    // Create new student
+    public StudentResponse createStudent(CreateStudent request) {
+        Student student = new Student();
+
+        if (studentRepository.existsByEmail(request.getEmail())) {
+            throw new DuplicateEmailException("Email already exists");
+        }
+
+        if (studentRepository.existsByPhoneNumber(request.getPhoneNumber())) {
+            throw new DuplicatePhoneException("Phone number already exists");
+        }
+
+        student.setFirstName(request.getFirstName());
+        student.setLastName(request.getLastName());
+        student.setEmail(request.getEmail());
+        student.setDateOfBirth(request.getDateOfBirth());
+        student.setPhoneNumber(request.getPhoneNumber());
+
+        return mapToStudent(studentRepository.save(student));
+    }
+
+    // Get All students
+    public List<StudentResponse> getAllStudents() {
+        return studentRepository.findAll()
+                .stream()
+                .map(this::mapToStudent)
+                .toList();
+    }
+
+    public StudentResponse mapToStudent(Student student) {
+        StudentResponse response = new StudentResponse();
+        response.setId(student.getId());
+        response.setFirstName(student.getFirstName());
+        response.setLastName(student.getLastName());
+        response.setEmail(student.getEmail());
+
+        return response;
+    }
+
+}
