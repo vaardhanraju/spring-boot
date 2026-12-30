@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "students")
@@ -31,6 +33,9 @@ public class Student {
     private String phoneNumber;
 
     private LocalDateTime createdAt;
+
+    @OneToMany(mappedBy = "student")
+    private List<Book> bookList = new ArrayList<>();
 
     public Long getId() {
         return id;

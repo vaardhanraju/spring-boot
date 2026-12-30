@@ -49,4 +49,14 @@ public class StudentController {
         StudentResponse response = studentService.updateStudent(request, id);
         return ResponseEntity.ok().body(response);
     }
+
+    @PostMapping("{studentId}/books/{bookId}")
+    public ResponseEntity<Void> assignBookToStudent(@PathVariable Long studentId, @PathVariable Long bookId) {
+        studentService.assignBookToStudent(studentId, bookId);
+        return ResponseEntity.ok().build();
+    }
+
+//
+//    @GetMapping("{studentId}/books")
+//    public ResponseEntity<>
 }

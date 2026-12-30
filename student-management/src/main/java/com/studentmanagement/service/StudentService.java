@@ -3,10 +3,13 @@ package com.studentmanagement.service;
 import com.studentmanagement.dto.CreateStudent;
 import com.studentmanagement.dto.StudentResponse;
 import com.studentmanagement.dto.UpdateStudent;
+import com.studentmanagement.exception.BookNotFoundException;
 import com.studentmanagement.exception.DuplicateEmailException;
 import com.studentmanagement.exception.DuplicatePhoneException;
 import com.studentmanagement.exception.StudentNotFoundException;
+import com.studentmanagement.model.Book;
 import com.studentmanagement.model.Student;
+import com.studentmanagement.repository.BookRepository;
 import com.studentmanagement.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
@@ -16,9 +19,13 @@ import java.util.List;
 public class StudentService {
 
     private final StudentRepository studentRepository;
+    private final BookRepository bookRepository;
+    private final BookService bookService;
 
-    public StudentService(StudentRepository studentRepository) {
+    public StudentService(StudentRepository studentRepository, BookRepository bookRepository, BookService bookService) {
         this.studentRepository = studentRepository;
+        this.bookRepository = bookRepository;
+        this.bookService = bookService;
     }
 
     // Create new student
@@ -86,6 +93,15 @@ public class StudentService {
         Student dbStudent = studentRepository.findById(id)
                 .orElseThrow(() -> new StudentNotFoundException("Student not exist with ID"));
         studentRepository.delete(dbStudent);
+    }
+
+    // Assign student to book
+    public void assignBookToStudent(Long studentId, Long bookId) {
+        Student student = studentRepository.findById(studentId).orElseThrow(() -> new StudentNotFoundException("Student not exist with ID"));
+        Book book = bookRepository.findById(bookId).orElseThrow(() -> new BookNotFoundException("Book not exist with ID"));
+
+        book.setStudent(student);
+        bookRepository.save(book);
     }
 
     private StudentResponse mapToStudent(Student student) {

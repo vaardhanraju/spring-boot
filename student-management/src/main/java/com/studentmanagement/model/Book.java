@@ -22,6 +22,18 @@ public class Book {
     @Column(nullable = false)
     private Integer publicationYear;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "student_id")
+    private Student student;
+
+    public Student getStudent() {
+        return student;
+    }
+
+    public void setStudent(Student student) {
+        this.student = student;
+    }
+
     public Long getId() {
         return id;
     }
