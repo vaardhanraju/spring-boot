@@ -16,11 +16,11 @@ public class Book {
     private String title;
 
     @Column(nullable = false)
-    @Size(min = 5, max = 50)
+    @Size(min = 5, max = 30)
     private String author;
 
     @Column(nullable = false)
-    private int publicationYear;
+    private Integer publicationYear;
 
     public Long getId() {
         return id;
@@ -46,11 +46,11 @@ public class Book {
         this.author = author;
     }
 
-    public int getPublicationYear() {
+    public Integer getPublicationYear() {
         return publicationYear;
     }
 
-    public void setPublicationYear(int publicationYear) {
+    public void setPublicationYear(Integer publicationYear) {
         this.publicationYear = publicationYear;
     }
 }

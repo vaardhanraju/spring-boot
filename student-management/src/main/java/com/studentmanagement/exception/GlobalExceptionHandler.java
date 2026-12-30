@@ -52,7 +52,22 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(StudentNotFoundException.class)
-    public ResponseEntity<ErrorResponse> handleDuplicatePhone(StudentNotFoundException exception) {
+    public ResponseEntity<ErrorResponse> handleStudentNotFound(StudentNotFoundException exception) {
+
+        HttpStatus status = HttpStatus.NOT_FOUND;
+
+        ErrorResponse errorResponse = new ErrorResponse(
+                status.value(),
+                status.getReasonPhrase(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity.status(status).body(errorResponse);
+    }
+
+    @ExceptionHandler(BookNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleBookNotFound(BookNotFoundException exception) {
 
         HttpStatus status = HttpStatus.NOT_FOUND;
 

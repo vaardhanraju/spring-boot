@@ -88,7 +88,7 @@ public class StudentService {
         studentRepository.delete(dbStudent);
     }
 
-    public StudentResponse mapToStudent(Student student) {
+    private StudentResponse mapToStudent(Student student) {
         StudentResponse response = new StudentResponse();
         response.setId(student.getId());
         response.setFirstName(student.getFirstName());
