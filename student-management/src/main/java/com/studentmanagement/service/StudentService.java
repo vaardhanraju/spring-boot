@@ -11,7 +11,6 @@ import com.studentmanagement.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class StudentService {
@@ -80,6 +79,13 @@ public class StudentService {
         }
 
         return mapToStudent(studentRepository.save(dbStudent));
+    }
+
+    // Delete student by id
+    public void deleteStudentById(Long id) {
+        Student dbStudent = studentRepository.findById(id)
+                .orElseThrow(() -> new StudentNotFoundException("Student not exist with ID"));
+        studentRepository.delete(dbStudent);
     }
 
     public StudentResponse mapToStudent(Student student) {

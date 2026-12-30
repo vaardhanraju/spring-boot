@@ -32,6 +32,12 @@ public class StudentController {
         return ResponseEntity.ok().body(responseList);
     }
 
+    @DeleteMapping("{id}")
+    public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
+        studentService.deleteStudentById(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @GetMapping("{id}")
     public ResponseEntity<StudentResponse> getStudentById(@PathVariable Long id) {
         StudentResponse response = studentService.getStudentById(id);
