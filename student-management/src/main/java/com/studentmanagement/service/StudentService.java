@@ -1,5 +1,6 @@
 package com.studentmanagement.service;
 
+import com.studentmanagement.dto.BookResponse;
 import com.studentmanagement.dto.CreateStudent;
 import com.studentmanagement.dto.StudentResponse;
 import com.studentmanagement.dto.UpdateStudent;
@@ -102,6 +103,15 @@ public class StudentService {
 
         book.setStudent(student);
         bookRepository.save(book);
+    }
+
+    // Retrieve books of student
+    public List<BookResponse> getBooksOfStudent(Long studentId) {
+        Student student = studentRepository.findById(studentId).orElseThrow(() -> new StudentNotFoundException("Student not exist with ID"));
+
+        List<BookResponse> response = bookRepository.findByStudent_Id(studentId).stream().map(this.bookService::mapToBook).toList();
+
+        return response;
     }
 
     private StudentResponse mapToStudent(Student student) {

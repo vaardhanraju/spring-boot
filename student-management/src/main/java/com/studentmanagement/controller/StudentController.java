@@ -1,5 +1,6 @@
 package com.studentmanagement.controller;
 
+import com.studentmanagement.dto.BookResponse;
 import com.studentmanagement.dto.CreateStudent;
 import com.studentmanagement.dto.StudentResponse;
 import com.studentmanagement.dto.UpdateStudent;
@@ -56,7 +57,9 @@ public class StudentController {
         return ResponseEntity.ok().build();
     }
 
-//
-//    @GetMapping("{studentId}/books")
-//    public ResponseEntity<>
+    @GetMapping("{studentId}/books")
+    public ResponseEntity<List<BookResponse>> getBooksOfStudent(@PathVariable Long studentId) {
+        List<BookResponse> responseList = studentService.getBooksOfStudent(studentId);
+        return ResponseEntity.ok().body(responseList);
+    }
 }

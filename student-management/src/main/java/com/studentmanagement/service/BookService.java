@@ -64,7 +64,7 @@ public class BookService {
         bookRepository.deleteById(id);
     }
 
-    private BookResponse mapToBook(Book book) {
+    public BookResponse mapToBook(Book book) {
         BookResponse response = new BookResponse();
         response.setId(book.getId());
         response.setTitle(book.getTitle());
