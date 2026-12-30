@@ -54,7 +54,8 @@ public class StudentService {
         response.setFirstName(student.getFirstName());
         response.setLastName(student.getLastName());
         response.setEmail(student.getEmail());
-
+        response.setDateofBirth(student.getDateOfBirth());
+        response.setPhoneNumber(student.getPhoneNumber());
         return response;
     }
 
