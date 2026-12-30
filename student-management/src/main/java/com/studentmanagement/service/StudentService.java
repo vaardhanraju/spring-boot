@@ -2,13 +2,16 @@ package com.studentmanagement.service;
 
 import com.studentmanagement.dto.CreateStudent;
 import com.studentmanagement.dto.StudentResponse;
+import com.studentmanagement.dto.UpdateStudent;
 import com.studentmanagement.exception.DuplicateEmailException;
 import com.studentmanagement.exception.DuplicatePhoneException;
+import com.studentmanagement.exception.StudentNotFoundException;
 import com.studentmanagement.model.Student;
 import com.studentmanagement.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class StudentService {
@@ -40,12 +43,43 @@ public class StudentService {
         return mapToStudent(studentRepository.save(student));
     }
 
-    // Get All students
+    // Get all students
     public List<StudentResponse> getAllStudents() {
         return studentRepository.findAll()
                 .stream()
                 .map(this::mapToStudent)
                 .toList();
+    }
+
+    // Get student by id
+    public StudentResponse getStudentById(Long id) {
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() -> new StudentNotFoundException("Student not exist with ID"));
+        return mapToStudent(student);
+    }
+
+    // Update student by id
+    public StudentResponse updateStudent(UpdateStudent request, Long id) {
+        Student dbStudent = studentRepository.findById(id)
+                .orElseThrow(() -> new StudentNotFoundException("Student not exist with ID"));
+
+        if(request.getFirstName() != null) {
+            dbStudent.setFirstName(request.getFirstName());
+        }
+
+        if(request.getLastName() != null) {
+            dbStudent.setLastName(request.getLastName());
+        }
+
+        if(request.getDateOfBirth() != null) {
+            dbStudent.setDateOfBirth(request.getDateOfBirth());
+        }
+
+        if(request.getPhoneNumber() != null) {
+            dbStudent.setPhoneNumber(request.getPhoneNumber());
+        }
+
+        return mapToStudent(studentRepository.save(dbStudent));
     }
 
     public StudentResponse mapToStudent(Student student) {

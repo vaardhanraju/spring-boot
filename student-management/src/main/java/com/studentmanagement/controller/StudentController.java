@@ -2,6 +2,7 @@ package com.studentmanagement.controller;
 
 import com.studentmanagement.dto.CreateStudent;
 import com.studentmanagement.dto.StudentResponse;
+import com.studentmanagement.dto.UpdateStudent;
 import com.studentmanagement.service.StudentService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -29,5 +30,17 @@ public class StudentController {
     public ResponseEntity<List<StudentResponse>> getAllStudents() {
         List<StudentResponse> responseList = studentService.getAllStudents();
         return ResponseEntity.ok().body(responseList);
+    }
+
+    @GetMapping("{id}")
+    public ResponseEntity<StudentResponse> getStudentById(@PathVariable Long id) {
+        StudentResponse response = studentService.getStudentById(id);
+        return ResponseEntity.ok().body(response);
+    }
+
+    @PatchMapping("{id}")
+    public ResponseEntity<StudentResponse> updateStudent(@Valid @RequestBody UpdateStudent request, @PathVariable Long id) {
+        StudentResponse response = studentService.updateStudent(request, id);
+        return ResponseEntity.ok().body(response);
     }
 }
