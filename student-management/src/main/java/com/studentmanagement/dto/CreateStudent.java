@@ -11,6 +11,7 @@ public class CreateStudent {
     @NotBlank(message = "First name cannot be blank")
     @Size(min = 3, max = 20, message = "First name must be between 3 and 25 characters")
     private String firstName;
+    @Size(max = 10, message = "First name must be between 3 and 25 characters")
     private String lastName;
 
     @NotBlank(message = "Email is required")
