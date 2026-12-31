@@ -12,6 +12,7 @@ public class BookMapper {
         response.setId(book.getId());
         response.setTitle(book.getTitle());
         response.setAuthor(book.getAuthor());
+        response.setPublicationYear(book.getPublicationYear());
 
         return response;
     }
