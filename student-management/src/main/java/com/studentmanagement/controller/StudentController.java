@@ -62,4 +62,10 @@ public class StudentController {
         List<BookResponse> responseList = studentService.getBooksOfStudent(studentId);
         return ResponseEntity.ok().body(responseList);
     }
+
+    @DeleteMapping("{studentId}/books/{bookId}")
+    public ResponseEntity<Void> deleteBookOfStudent(@PathVariable Long studentId, @PathVariable Long bookId) {
+        studentService.deleteBookOfStudent(studentId, bookId);
+        return ResponseEntity.noContent().build();
+    }
 }

@@ -4,17 +4,16 @@ import com.studentmanagement.dto.BookResponse;
 import com.studentmanagement.dto.CreateStudent;
 import com.studentmanagement.dto.StudentResponse;
 import com.studentmanagement.dto.UpdateStudent;
-import com.studentmanagement.exception.BookNotFoundException;
-import com.studentmanagement.exception.DuplicateEmailException;
-import com.studentmanagement.exception.DuplicatePhoneException;
-import com.studentmanagement.exception.StudentNotFoundException;
+import com.studentmanagement.exception.*;
 import com.studentmanagement.model.Book;
 import com.studentmanagement.model.Student;
 import com.studentmanagement.repository.BookRepository;
 import com.studentmanagement.repository.StudentRepository;
+import jakarta.validation.constraints.Null;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class StudentService {
@@ -114,6 +113,18 @@ public class StudentService {
         return response;
     }
 
+    // Delete book of student
+    public void deleteBookOfStudent(Long studentId, Long bookId) {
+        Student student = studentRepository.findById(studentId).orElseThrow(() -> new StudentNotFoundException("Student not exist with ID"));
+        Book book = bookRepository.findById(bookId).orElseThrow(() -> new BookNotFoundException("Book not exist with ID"));
+
+        if (book.getStudent() == null || !Objects.equals(book.getStudent().getId(), student.getId())) {
+            throw new BookNotAssociatedException("Book with ID " + bookId + " is not associated with Student with ID " + studentId);
+        }
+        book.setStudent(null);
+        bookRepository.save(book);
+    }
+
     private StudentResponse mapToStudent(Student student) {
         StudentResponse response = new StudentResponse();
         response.setId(student.getId());
@@ -124,5 +135,4 @@ public class StudentService {
         response.setPhoneNumber(student.getPhoneNumber());
         return response;
     }
-
 }
