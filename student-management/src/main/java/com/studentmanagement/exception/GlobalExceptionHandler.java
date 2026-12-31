@@ -96,6 +96,22 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).body(errorResponse);
     }
 
+
+    @ExceptionHandler(StudentNotAssociatedException.class)
+    public ResponseEntity<ErrorResponse> handleStudentNotAssociated(StudentNotAssociatedException exception) {
+
+        HttpStatus status = HttpStatus.NOT_FOUND;
+
+        ErrorResponse errorResponse = new ErrorResponse(
+                status.value(),
+                status.getReasonPhrase(),
+                exception.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity.status(status).body(errorResponse);
+    }
+
     @ExceptionHandler(InvalidPhoneNumber.class)
     public ResponseEntity<ErrorResponse> handleInvalidPhoneNumber(InvalidPhoneNumber exception) {
 

@@ -1,7 +1,10 @@
 package com.studentmanagement.service;
 
 import com.studentmanagement.dto.*;
+import com.studentmanagement.exception.BookNotAssociatedException;
 import com.studentmanagement.exception.BookNotFoundException;
+import com.studentmanagement.exception.StudentNotAssociatedException;
+import com.studentmanagement.mapper.BookMapper;
 import com.studentmanagement.model.Book;
 import com.studentmanagement.repository.BookRepository;
 import org.springframework.stereotype.Service;
@@ -10,9 +13,13 @@ import org.springframework.stereotype.Service;
 public class BookService {
 
     private final BookRepository bookRepository;
+    private final BookMapper bookMapper;
+    private final StudentService studentService;
 
-    public BookService(BookRepository bookRepository) {
+    public BookService(BookRepository bookRepository, BookMapper bookMapper, StudentService studentService) {
         this.bookRepository = bookRepository;
+        this.bookMapper = bookMapper;
+        this.studentService = studentService;
     }
 
     // Create new book
@@ -22,7 +29,7 @@ public class BookService {
         book.setAuthor(request.getAuthor());
         book.setPublicationYear(request.getPublicationYear());
 
-        return mapToBook(bookRepository.save(book));
+        return bookMapper.toResponse(bookRepository.save(book));
     }
 
     // Get book by id
@@ -30,7 +37,7 @@ public class BookService {
         Book book = bookRepository.findById(id)
                 .orElseThrow(() -> new BookNotFoundException("Book not exist with ID"));
 
-        return mapToBook(book);
+        return bookMapper.toResponse(book);
     }
 
     // Update book by id
@@ -52,9 +59,8 @@ public class BookService {
 
         Book response = bookRepository.save(dbBook);
 
-        return mapToBook(response);
+        return bookMapper.toResponse(response);
     }
-
 
     // Delete book by id
     public void deleteBookById(Long id) {
@@ -64,13 +70,13 @@ public class BookService {
         bookRepository.deleteById(id);
     }
 
-    public BookResponse mapToBook(Book book) {
-        BookResponse response = new BookResponse();
-        response.setId(book.getId());
-        response.setTitle(book.getTitle());
-        response.setAuthor(book.getAuthor());
-        response.setPublicationYear(book.getPublicationYear());
-        return response;
+    // Get book owner
+    public StudentResponse getBookOwner(Long bookId) {
+        Book book = bookRepository.findById(bookId)
+                .orElseThrow(() -> new BookNotFoundException("Book not exist with ID"));
+        if (book.getStudent() == null) {
+            throw new StudentNotAssociatedException("No student is associated with Book ID " + bookId);
+        }
+        return studentService.getStudentById(book.getStudent().getId());
     }
-
 }

@@ -2,6 +2,7 @@ package com.studentmanagement.controller;
 
 import com.studentmanagement.dto.BookResponse;
 import com.studentmanagement.dto.CreateBook;
+import com.studentmanagement.dto.StudentResponse;
 import com.studentmanagement.dto.UpdateBook;
 import com.studentmanagement.service.BookService;
 import jakarta.validation.Valid;
@@ -40,5 +41,11 @@ public class BookController {
     public ResponseEntity<Void> deleteBookById(@PathVariable Long id) {
         bookService.deleteBookById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("{bookId}/owner")
+    public ResponseEntity<StudentResponse> getBookOwner(@PathVariable Long bookId) {
+        StudentResponse response = bookService.getBookOwner(bookId);
+        return ResponseEntity.ok().body(response);
     }
 }

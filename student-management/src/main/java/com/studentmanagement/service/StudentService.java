@@ -5,11 +5,12 @@ import com.studentmanagement.dto.CreateStudent;
 import com.studentmanagement.dto.StudentResponse;
 import com.studentmanagement.dto.UpdateStudent;
 import com.studentmanagement.exception.*;
+import com.studentmanagement.mapper.BookMapper;
+import com.studentmanagement.mapper.StudentMapper;
 import com.studentmanagement.model.Book;
 import com.studentmanagement.model.Student;
 import com.studentmanagement.repository.BookRepository;
 import com.studentmanagement.repository.StudentRepository;
-import jakarta.validation.constraints.Null;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,12 +21,14 @@ public class StudentService {
 
     private final StudentRepository studentRepository;
     private final BookRepository bookRepository;
-    private final BookService bookService;
+    private final StudentMapper studentMapper;
+    private final BookMapper bookMapper;
 
-    public StudentService(StudentRepository studentRepository, BookRepository bookRepository, BookService bookService) {
+    public StudentService(StudentRepository studentRepository, BookRepository bookRepository, StudentMapper studentMapper, BookMapper bookMapper) {
         this.studentRepository = studentRepository;
         this.bookRepository = bookRepository;
-        this.bookService = bookService;
+        this.studentMapper = studentMapper;
+        this.bookMapper = bookMapper;
     }
 
     // Create new student
@@ -46,14 +49,14 @@ public class StudentService {
         student.setDateOfBirth(request.getDateOfBirth());
         student.setPhoneNumber(request.getPhoneNumber());
 
-        return mapToStudent(studentRepository.save(student));
+        return studentMapper.toResponse(studentRepository.save(student));
     }
 
     // Get all students
     public List<StudentResponse> getAllStudents() {
         return studentRepository.findAll()
                 .stream()
-                .map(this::mapToStudent)
+                .map(studentMapper::toResponse)
                 .toList();
     }
 
@@ -61,7 +64,7 @@ public class StudentService {
     public StudentResponse getStudentById(Long id) {
         Student student = studentRepository.findById(id)
                 .orElseThrow(() -> new StudentNotFoundException("Student not exist with ID"));
-        return mapToStudent(student);
+        return studentMapper.toResponse(student);
     }
 
     // Update student by id
@@ -85,7 +88,7 @@ public class StudentService {
             dbStudent.setPhoneNumber(request.getPhoneNumber());
         }
 
-        return mapToStudent(studentRepository.save(dbStudent));
+        return studentMapper.toResponse(studentRepository.save(dbStudent));
     }
 
     // Delete student by id
@@ -108,7 +111,7 @@ public class StudentService {
     public List<BookResponse> getBooksOfStudent(Long studentId) {
         Student student = studentRepository.findById(studentId).orElseThrow(() -> new StudentNotFoundException("Student not exist with ID"));
 
-        List<BookResponse> response = bookRepository.findByStudent_Id(studentId).stream().map(this.bookService::mapToBook).toList();
+        List<BookResponse> response = bookRepository.findByStudent_Id(studentId).stream().map(bookMapper::toResponse).toList();
 
         return response;
     }
@@ -123,16 +126,5 @@ public class StudentService {
         }
         book.setStudent(null);
         bookRepository.save(book);
-    }
-
-    private StudentResponse mapToStudent(Student student) {
-        StudentResponse response = new StudentResponse();
-        response.setId(student.getId());
-        response.setFirstName(student.getFirstName());
-        response.setLastName(student.getLastName());
-        response.setEmail(student.getEmail());
-        response.setDateofBirth(student.getDateOfBirth());
-        response.setPhoneNumber(student.getPhoneNumber());
-        return response;
     }
 }
