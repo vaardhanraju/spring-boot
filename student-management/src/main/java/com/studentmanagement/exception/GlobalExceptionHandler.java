@@ -96,7 +96,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).body(errorResponse);
     }
 
-
     @ExceptionHandler(StudentNotAssociatedException.class)
     public ResponseEntity<ErrorResponse> handleStudentNotAssociated(StudentNotAssociatedException exception) {
 
@@ -125,6 +124,17 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.status(status).body(errorResponse);
+    }
+
+    @ExceptionHandler(BookAlreadyAssignedException.class)
+    public ResponseEntity<ErrorResponse> handleBookAlreadyAssigned(BookAlreadyAssignedException exception) {
+        HttpStatus status = HttpStatus.CONFLICT;
+
+        return ResponseEntity.status(status).body(new ErrorResponse(
+                status.value(),
+                status.getReasonPhrase(),
+                exception.getMessage(),
+                LocalDateTime.now()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

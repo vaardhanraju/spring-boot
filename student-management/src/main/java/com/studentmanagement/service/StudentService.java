@@ -103,6 +103,10 @@ public class StudentService {
         Student student = studentRepository.findById(studentId).orElseThrow(() -> new StudentNotFoundException("Student not exist with ID"));
         Book book = bookRepository.findById(bookId).orElseThrow(() -> new BookNotFoundException("Book not exist with ID"));
 
+        if (book.getStudent() != null && !book.getStudent().getId().equals(studentId)) {
+            throw new BookAlreadyAssignedException(
+                    "Book with ID " + bookId + " is already assigned to another student");
+        }
         book.setStudent(student);
         bookRepository.save(book);
     }
